@@ -37,7 +37,7 @@
   - Estorno correto zera o efeito; valor errado e segundo estorno falham.
   - Valor 0, COMPRA negativa e AJUSTE sem descrição falham.
 
-## [ ] T3. Acesso e navegação
+## [x] T3. Acesso e navegação
 - **Ler:** `src/App.tsx`, `src/services/supabase.ts`.
 - **Criar:** `src/screens/Acesso.tsx`, `src/lib/rotas.ts` + teste.
 - **Fazer:**

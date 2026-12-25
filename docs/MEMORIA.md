@@ -28,3 +28,5 @@ Atualize ao fim de cada tarefa. Sem senhas, chaves ou dados de clientes.
 - T1 continua pendente: `supabase db reset` não executou porque o Docker Desktop não disponibilizou seu daemon; já havia um commit inicial no repositório.
 - T2 adicionou setup local isolado, usuários temporários A/B e oito testes de RLS, ledger, saldo, idempotência e estorno.
 - `npm run check` passou; `npm run test:int` foi bloqueado antes dos testes porque `npx supabase status -o env` não acessou o daemon Docker.
+- T3 implementou login por e-mail/senha, observação da sessão Supabase e navegação protegida pelas rotas hash de clientes, ficha e ajustes.
+- Teste de rotas incluído; `npm run check` passou com 18 testes unitários. Login real e persistência foram implementados, mas não validados contra o Supabase local sem Docker.
