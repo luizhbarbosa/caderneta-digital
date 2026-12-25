@@ -36,3 +36,5 @@ Atualize ao fim de cada tarefa. Sem senhas, chaves ou dados de clientes.
 - `npm run check` passou com 20 testes unitários; gravação, saldo atualizado e falha de rede não foram exercitados contra o Supabase local, indisponível sem Docker.
 - T6 adicionou estornos com confirmação e bloqueio de duplicidade, cobrança via link `wa.me`, edição de cliente e arquivamento.
 - `npm run check` passou com 21 testes unitários; transações e abertura do WhatsApp não foram testadas ao vivo, pois o Supabase local segue indisponível sem Docker.
+- T7 adicionou nome do comércio em `user_metadata`, restauração de arquivados e exportação JSON/CSV com paginação completa e neutralização de fórmulas.
+- `npm run check` passou com 24 testes unitários; exportações reais e abertura dos arquivos em celular não foram verificadas, pois o Supabase local segue indisponível.

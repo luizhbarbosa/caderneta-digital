@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import Clientes from './screens/Clientes';
 import Acesso from './screens/Acesso';
 import FichaCliente from './screens/FichaCliente';
+import Ajustes from './screens/Ajustes';
 import { lerRotaHash } from './lib/rotas';
 import { supabase } from './services/supabase';
 
@@ -38,7 +39,7 @@ export default function App() {
     : rota.tela === 'cliente'
       ? <FichaCliente clienteId={rota.id} />
       : rota.tela === 'ajustes'
-        ? <h2 className="text-xl font-semibold">Ajustes</h2>
+        ? <Ajustes />
         : <p role="status">Página não encontrada.</p>;
 
   return (

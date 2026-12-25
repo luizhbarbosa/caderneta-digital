@@ -5,7 +5,8 @@ import { valorParaEstorno } from '../lib/estorno';
 import { formatarSaldo } from '../lib/saldo';
 import type { AtualizacaoCliente, ClienteCadastro, ClienteResumo, Movimentacao } from '../lib/tipos';
 import { linkCobranca, normalizarTelefoneBR } from '../lib/whatsapp';
-import { arquivarCliente, editarCliente, nomeComercioAtual, obterDadosCliente } from '../services/clientes';
+import { arquivarCliente, editarCliente, obterDadosCliente } from '../services/clientes';
+import { obterNomeComercio } from '../services/perfil';
 import {
   gravarMovimentacao,
   listarIdsEstornados,
@@ -41,7 +42,7 @@ export default function FichaCliente({ clienteId }: Props) {
   const [erro, setErro] = useState('');
   const [tipoAberto, setTipoAberto] = useState<{ tipo: TipoLancamento; chave: string } | null>(null);
   const [idsEstornados, setIdsEstornados] = useState<Set<string>>(new Set());
-  const [comercio, setComercio] = useState('nosso comércio');
+  const [comercio, setComercio] = useState<string | null>(null);
   const [edicao, setEdicao] = useState<ClienteCadastro | null>(null);
   const [erroEdicao, setErroEdicao] = useState('');
   const [salvandoEdicao, setSalvandoEdicao] = useState(false);
@@ -58,7 +59,7 @@ export default function FichaCliente({ clienteId }: Props) {
         obterClienteComSaldo(clienteId),
         listarMovimentacoes(clienteId, 0),
         listarIdsEstornados(clienteId),
-        nomeComercioAtual().catch(() => 'nosso comércio'),
+        obterNomeComercio().catch(() => null),
       ]);
       setCliente(dadosCliente);
       setMovimentacoes(primeiraPagina);
@@ -172,7 +173,7 @@ export default function FichaCliente({ clienteId }: Props) {
     }
   }
 
-  const linkWhatsApp = cliente && cliente.saldo_centavos < 0 && cliente.telefone && cliente.aceita_cobranca_whatsapp
+  const linkWhatsApp = cliente && comercio && cliente.saldo_centavos < 0 && cliente.telefone && cliente.aceita_cobranca_whatsapp
     ? linkCobranca({
       telefone: cliente.telefone,
       cliente: cliente.nome,

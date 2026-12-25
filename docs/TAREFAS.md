@@ -78,7 +78,7 @@
   - Editar cliente (inclusive aceite de cobrança) e arquivar.
 - **Aceite:** estorno zera o efeito; segundo estorno mostra "já estornado"; WhatsApp abre com nome e valor corretos no celular.
 
-## [ ] T7. Ajustes e backup
+## [x] T7. Ajustes e backup
 - **Ler:** `src/lib/tipos.ts`, `src/services/*.ts`, `src/App.tsx`.
 - **Criar:** `src/lib/backup.ts` + teste, `src/services/backup.ts`, `src/screens/Ajustes.tsx`.
 - **Fazer:**
