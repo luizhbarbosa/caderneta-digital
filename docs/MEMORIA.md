@@ -30,3 +30,5 @@ Atualize ao fim de cada tarefa. Sem senhas, chaves ou dados de clientes.
 - `npm run check` passou; `npm run test:int` foi bloqueado antes dos testes porque `npx supabase status -o env` não acessou o daemon Docker.
 - T3 implementou login por e-mail/senha, observação da sessão Supabase e navegação protegida pelas rotas hash de clientes, ficha e ajustes.
 - Teste de rotas incluído; `npm run check` passou com 18 testes unitários. Login real e persistência foram implementados, mas não validados contra o Supabase local sem Docker.
+- T4 implementou listagem paginada de clientes ativos, busca sem acentos, total a receber e cadastro validado em modal.
+- `npm run check` passou com 20 testes unitários; tela em 360 px e operações com Supabase local não foram conferidas visualmente/ao vivo.

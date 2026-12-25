@@ -46,7 +46,7 @@
   - `App` observa `onAuthStateChange`; sem sessão, mostra Acesso.
 - **Aceite:** recarregar mantém a sessão; botão voltar do celular funciona; erro de login em português; botão desabilitado durante o envio.
 
-## [ ] T4. Clientes
+## [x] T4. Clientes
 - **Ler:** `src/App.tsx`, `src/lib/saldo.ts`, `src/lib/whatsapp.ts`, migration 001.
 - **Criar:** `src/lib/tipos.ts`, `src/lib/busca.ts` + teste, `src/services/clientes.ts`, `src/screens/Clientes.tsx`, `src/components/Modal.tsx`.
 - **Fazer:**

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
+import Clientes from './screens/Clientes';
 import Acesso from './screens/Acesso';
 import { lerRotaHash } from './lib/rotas';
 import { supabase } from './services/supabase';
@@ -32,7 +33,7 @@ export default function App() {
 
   const rota = lerRotaHash(hash);
   const conteudo = rota.tela === 'clientes'
-    ? <h2 className="text-xl font-semibold">Clientes</h2>
+    ? <Clientes />
     : rota.tela === 'cliente'
       ? <h2 className="text-xl font-semibold">Ficha do cliente {rota.id}</h2>
       : rota.tela === 'ajustes'
