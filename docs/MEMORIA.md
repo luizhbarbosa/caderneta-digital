@@ -34,3 +34,5 @@ Atualize ao fim de cada tarefa. Sem senhas, chaves ou dados de clientes.
 - `npm run check` passou com 20 testes unitários; tela em 360 px e operações com Supabase local não foram conferidas visualmente/ao vivo.
 - T5 implementou ficha com saldo da view, extrato paginado de 50 itens e formulários de compra, pagamento e ajuste com chave idempotente persistida na retentativa.
 - `npm run check` passou com 20 testes unitários; gravação, saldo atualizado e falha de rede não foram exercitados contra o Supabase local, indisponível sem Docker.
+- T6 adicionou estornos com confirmação e bloqueio de duplicidade, cobrança via link `wa.me`, edição de cliente e arquivamento.
+- `npm run check` passou com 21 testes unitários; transações e abertura do WhatsApp não foram testadas ao vivo, pois o Supabase local segue indisponível sem Docker.

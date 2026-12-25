@@ -68,7 +68,7 @@
   - Em erro de rede: manter dados travados e oferecer "Tentar de novo" com a mesma chave.
 - **Aceite:** duplo toque gera 1 linha; saldo atualiza após gravar; valor inválido não envia.
 
-## [ ] T6. Estorno e cobrança
+## [x] T6. Estorno e cobrança
 - **Ler:** `src/screens/FichaCliente.tsx`, `src/services/movimentacoes.ts`, `src/lib/whatsapp.ts`.
 - **Criar:** `src/lib/estorno.ts` + teste.
 - **Fazer:**

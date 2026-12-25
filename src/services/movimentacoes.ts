@@ -35,3 +35,22 @@ export async function gravarMovimentacao(movimentacao: NovaMovimentacao): Promis
   });
   if (error) throw error;
 }
+
+export async function listarIdsEstornados(clienteId: string): Promise<Set<string>> {
+  const ids = new Set<string>();
+  let inicio = 0;
+  while (true) {
+    const { data, error } = await supabase
+      .from('movimentacoes')
+      .select('estorno_de')
+      .eq('cliente_id', clienteId)
+      .not('estorno_de', 'is', null)
+      .order('id', { ascending: true })
+      .range(inicio, inicio + TAMANHO_PAGINA - 1);
+    if (error) throw error;
+    const pagina = (data ?? []) as Array<{ estorno_de: string }>;
+    for (const linha of pagina) ids.add(linha.estorno_de);
+    if (pagina.length < TAMANHO_PAGINA) return ids;
+    inicio += TAMANHO_PAGINA;
+  }
+}

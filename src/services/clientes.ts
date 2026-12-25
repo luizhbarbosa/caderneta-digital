@@ -1,4 +1,4 @@
-import type { ClienteResumo, NovoCliente } from '../lib/tipos';
+import type { AtualizacaoCliente, ClienteCadastro, ClienteResumo, NovoCliente } from '../lib/tipos';
 import { supabase } from './supabase';
 
 const TAMANHO_PAGINA = 100;
@@ -27,4 +27,34 @@ export async function listarClientesAtivos(): Promise<ClienteResumo[]> {
 export async function criarCliente(novo: NovoCliente): Promise<void> {
   const { error } = await supabase.from('clientes').insert(novo);
   if (error) throw error;
+}
+
+export async function obterDadosCliente(clienteId: string): Promise<ClienteCadastro> {
+  const { data, error } = await supabase
+    .from('clientes')
+    .select('id,nome,telefone,observacao,aceita_cobranca_whatsapp')
+    .eq('id', clienteId)
+    .single();
+  if (error) throw error;
+  return data as ClienteCadastro;
+}
+
+export async function editarCliente(clienteId: string, dados: AtualizacaoCliente): Promise<void> {
+  const { error } = await supabase.from('clientes').update(dados).eq('id', clienteId);
+  if (error) throw error;
+}
+
+export async function arquivarCliente(clienteId: string): Promise<void> {
+  const { error } = await supabase
+    .from('clientes')
+    .update({ arquivado_em: new Date().toISOString() })
+    .eq('id', clienteId);
+  if (error) throw error;
+}
+
+export async function nomeComercioAtual(): Promise<string> {
+  const { data, error } = await supabase.auth.getUser();
+  if (error) throw error;
+  const comercio = data.user.user_metadata?.comercio;
+  return typeof comercio === 'string' && comercio.trim() ? comercio.trim() : 'nosso comércio';
 }

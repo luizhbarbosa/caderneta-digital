@@ -15,6 +15,16 @@ export type NovoCliente = {
   observacao: string | null;
 };
 
+export type ClienteCadastro = {
+  id: string;
+  nome: string;
+  telefone: string | null;
+  observacao: string | null;
+  aceita_cobranca_whatsapp: boolean;
+};
+
+export type AtualizacaoCliente = Omit<ClienteCadastro, 'id'>;
+
 export type Movimentacao = {
   id: string;
   cliente_id: string;
