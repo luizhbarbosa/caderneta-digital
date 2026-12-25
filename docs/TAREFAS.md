@@ -57,7 +57,7 @@
   - Telefone: salvar normalizado; vazio → `null`; inválido → mensagem.
 - **Aceite:** saldo com texto Deve/Crédito/Quitado; estados carregando, vazio e erro; alvos ≥ 44 px; tela de 360 px sem rolagem lateral.
 
-## [ ] T5. Ficha e lançamentos
+## [x] T5. Ficha e lançamentos
 - **Ler:** `src/lib/money.ts`, `src/lib/saldo.ts`, `src/lib/tipos.ts`, `src/services/clientes.ts`.
 - **Criar:** `src/services/movimentacoes.ts`, `src/screens/FichaCliente.tsx`, `src/components/FormLancamento.tsx`.
 - **Fazer:**

@@ -14,3 +14,19 @@ export type NovoCliente = {
   telefone: string | null;
   observacao: string | null;
 };
+
+export type Movimentacao = {
+  id: string;
+  cliente_id: string;
+  tipo: 'COMPRA' | 'PAGAMENTO' | 'AJUSTE';
+  valor_centavos: number;
+  descricao: string | null;
+  idempotency_key?: string;
+  estorno_de: string | null;
+  ocorrido_em: string;
+};
+
+export type NovaMovimentacao = Omit<Movimentacao, 'id' | 'ocorrido_em' | 'estorno_de' | 'idempotency_key'> & {
+  idempotency_key: string;
+  estorno_de?: string | null;
+};

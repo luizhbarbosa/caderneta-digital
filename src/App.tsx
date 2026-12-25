@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import Clientes from './screens/Clientes';
 import Acesso from './screens/Acesso';
+import FichaCliente from './screens/FichaCliente';
 import { lerRotaHash } from './lib/rotas';
 import { supabase } from './services/supabase';
 
@@ -35,7 +36,7 @@ export default function App() {
   const conteudo = rota.tela === 'clientes'
     ? <Clientes />
     : rota.tela === 'cliente'
-      ? <h2 className="text-xl font-semibold">Ficha do cliente {rota.id}</h2>
+      ? <FichaCliente clienteId={rota.id} />
       : rota.tela === 'ajustes'
         ? <h2 className="text-xl font-semibold">Ajustes</h2>
         : <p role="status">Página não encontrada.</p>;

@@ -32,3 +32,5 @@ Atualize ao fim de cada tarefa. Sem senhas, chaves ou dados de clientes.
 - Teste de rotas incluído; `npm run check` passou com 18 testes unitários. Login real e persistência foram implementados, mas não validados contra o Supabase local sem Docker.
 - T4 implementou listagem paginada de clientes ativos, busca sem acentos, total a receber e cadastro validado em modal.
 - `npm run check` passou com 20 testes unitários; tela em 360 px e operações com Supabase local não foram conferidas visualmente/ao vivo.
+- T5 implementou ficha com saldo da view, extrato paginado de 50 itens e formulários de compra, pagamento e ajuste com chave idempotente persistida na retentativa.
+- `npm run check` passou com 20 testes unitários; gravação, saldo atualizado e falha de rede não foram exercitados contra o Supabase local, indisponível sem Docker.
