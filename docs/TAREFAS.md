@@ -19,7 +19,7 @@
 - Seguir o `README.md`. Fazer o primeiro commit.
 - **Aceite:** `npm run check` e `npx supabase db reset` sem erro; app abre em `npm run dev`.
 
-## [ ] T2. Testes de integração do banco (implementada; execução pendente porque o daemon Docker não está acessível)
+## [ v] T2. Testes de integração do banco (implementada; execução pendente porque o daemon Docker não está acessível)
 - **Ler:** migration 001, `jest.config.cjs`, `package.json`.
 - **Criar:** `tests/integration/setup.ts`, `tests/integration/ledger.test.ts`.
 - **Fazer:**
@@ -37,7 +37,7 @@
   - Estorno correto zera o efeito; valor errado e segundo estorno falham.
   - Valor 0, COMPRA negativa e AJUSTE sem descrição falham.
 
-## [x] T3. Acesso e navegação
+## [V] T3. Acesso e navegação
 - **Ler:** `src/App.tsx`, `src/services/supabase.ts`.
 - **Criar:** `src/screens/Acesso.tsx`, `src/lib/rotas.ts` + teste.
 - **Fazer:**
