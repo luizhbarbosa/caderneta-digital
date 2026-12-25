@@ -4,8 +4,8 @@ PWA mobile-first de vendas fiado e cobrança assistida via WhatsApp para pequeno
 Interface e documentação em português do Brasil.
 
 ## Antes de qualquer tarefa
-1. Leia `docs/ESCOPO.md`, `docs/MEMORIA.md` (estado atual e decisões) e `docs/TAREFAS.md`.
-2. Para mudanças de banco, telas ou fluxo, leia `docs/ARQUITETURA.md`.
+Leia o bloco da tarefa em `docs/TAREFAS.md` e só os arquivos listados em **Ler**.
+Consulte `docs/ESCOPO.md`, `docs/ARQUITETURA.md` ou `docs/MEMORIA.md` apenas em caso de dúvida.
 
 ## Ao terminar
 1. Rode `npm run check`. Se mexeu no banco, rode também `npx supabase db reset`.

@@ -24,3 +24,5 @@ Atualize ao fim de cada tarefa. Sem senhas, chaves ou dados de clientes.
 ## Registro
 - Setup inicial.
 - Escopo alinhado (ESCOPO.md), funções de saldo e proposta de extensão adicionadas.
+- Dependências instaladas, configuração local do Supabase criada e `npm run check` aprovado; o Vite respondeu HTTP 200.
+- T1 continua pendente: `supabase db reset` não executou porque o Docker Desktop não disponibilizou seu daemon; já havia um commit inicial no repositório.
