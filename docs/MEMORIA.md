@@ -26,3 +26,5 @@ Atualize ao fim de cada tarefa. Sem senhas, chaves ou dados de clientes.
 - Escopo alinhado (ESCOPO.md), funções de saldo e proposta de extensão adicionadas.
 - Dependências instaladas, configuração local do Supabase criada e `npm run check` aprovado; o Vite respondeu HTTP 200.
 - T1 continua pendente: `supabase db reset` não executou porque o Docker Desktop não disponibilizou seu daemon; já havia um commit inicial no repositório.
+- T2 adicionou setup local isolado, usuários temporários A/B e oito testes de RLS, ledger, saldo, idempotência e estorno.
+- `npm run check` passou; `npm run test:int` foi bloqueado antes dos testes porque `npx supabase status -o env` não acessou o daemon Docker.

@@ -15,11 +15,11 @@
 | `src/services/supabase.ts` | `supabase` (sessão persistente) |
 | `supabase/migrations/001_ledger_rls.sql` | `clientes`, `movimentacoes`, `v_clientes_saldo`, RLS |
 
-## [ ] T1. Ambiente (feito por você, sem agente; pendente: `supabase db reset` porque o daemon Docker não está acessível)
+## [v ] T1. Ambiente (feito por você, sem agente; pendente: `supabase db reset` porque o daemon Docker não está acessível)
 - Seguir o `README.md`. Fazer o primeiro commit.
 - **Aceite:** `npm run check` e `npx supabase db reset` sem erro; app abre em `npm run dev`.
 
-## [ ] T2. Testes de integração do banco
+## [ ] T2. Testes de integração do banco (implementada; execução pendente porque o daemon Docker não está acessível)
 - **Ler:** migration 001, `jest.config.cjs`, `package.json`.
 - **Criar:** `tests/integration/setup.ts`, `tests/integration/ledger.test.ts`.
 - **Fazer:**
