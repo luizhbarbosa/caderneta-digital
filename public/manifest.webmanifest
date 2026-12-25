@@ -1,0 +1,2 @@
+{ "name": "Caderneta Digital", "short_name": "Caderneta", "lang": "pt-BR", "start_url": "/",
+  "display": "standalone", "background_color": "#ffffff", "theme_color": "#065f46", "icons": [] }

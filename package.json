@@ -1,0 +1,31 @@
+{
+  "name": "caderneta-digital",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/jest": "^30.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jest": "^30.5.2",
+    "supabase": "^3.8.0",
+    "tailwindcss": "^4.3.5",
+    "ts-jest": "^29.4.15",
+    "typescript": "~5.9",
+    "vite": "^8.4.6"
+  }
+}
