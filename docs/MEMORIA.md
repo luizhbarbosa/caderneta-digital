@@ -38,3 +38,11 @@ Atualize ao fim de cada tarefa. Sem senhas, chaves ou dados de clientes.
 - `npm run check` passou com 21 testes unitários; transações e abertura do WhatsApp não foram testadas ao vivo, pois o Supabase local segue indisponível sem Docker.
 - T7 adicionou nome do comércio em `user_metadata`, restauração de arquivados e exportação JSON/CSV com paginação completa e neutralização de fórmulas.
 - `npm run check` passou com 24 testes unitários; exportações reais e abertura dos arquivos em celular não foram verificadas, pois o Supabase local segue indisponível.
+
+## Auditoria T1–T7 (2026-12-25)
+- `npm run check` passou (7 suítes, 24 testes); `npx supabase db reset` apontou para `127.0.0.1:54322`, mas falhou porque o daemon Docker estava inacessível; `npm run test:int` falhou antes de executar testes pelo mesmo bloqueio.
+- A migration contém RLS por `owner_id`; a proteção entre usuários não foi validada em runtime. Não foi encontrado prefixo `sb_secret_` em `src/`, `dist/` ou histórico; não há testes `skip`/`only`.
+- A auditoria encontrou conversão de centavos por divisão decimal em `src/lib/saldo.ts` e `src/lib/whatsapp.ts`; o setup de integração ainda depende dos nomes antigos de variáveis, sem confirmação da saída atual do CLI.
+- Login/sessão, navegação móvel, viewport 360 px, WhatsApp real e abertura de backups em celular continuam sem teste manual; T1–T3 também têm marcações de checkbox fora do padrão `[x]`.
+- `npx supabase status -o env` confirmou os nomes `API_URL`, `PUBLISHABLE_KEY` e `SECRET_KEY`; migration 001 consta aplicada no Supabase local.
+- T2 atualizado para usar a chave publishable nas verificações e a secret apenas para criar A/B; `npm run test:int` passou (8 testes) e `npm run check` passou (24 testes unitários).

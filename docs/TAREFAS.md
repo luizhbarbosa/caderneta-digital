@@ -19,14 +19,16 @@
 - Seguir o `README.md`. Fazer o primeiro commit.
 - **Aceite:** `npm run check` e `npx supabase db reset` sem erro; app abre em `npm run dev`.
 
-## [ v] T2. Testes de integração do banco (implementada; execução pendente porque o daemon Docker não está acessível)
+## [x] T2. Testes de integração do banco
 - **Ler:** migration 001, `jest.config.cjs`, `package.json`.
 - **Criar:** `tests/integration/setup.ts`, `tests/integration/ledger.test.ts`.
 - **Fazer:**
   1. Scripts: `"test": "jest tests/unit"`, `"test:int": "jest tests/integration --runInBand"`.
-  2. No setup, obter `API_URL`, `ANON_KEY`, `SERVICE_ROLE_KEY` de `npx supabase status -o env` (via `execSync`).
+  2. No setup, obter `API_URL`, `PUBLISHABLE_KEY`, `SECRET_KEY` de `npx supabase status -o env` (via `execSync`).
   3. Recusar rodar se `API_URL` não for `127.0.0.1` ou `localhost`.
-  4. Criar usuários A e B com e-mails aleatórios (service_role só no setup).
+  4. Criar usuários A e B com e-mails aleatórios; a `SECRET_KEY` é usada somente no setup para criá-los.
+  5. Todas as verificações (A, B e anônimo) usam `PUBLISHABLE_KEY`.
+  6. A `SECRET_KEY` nunca vai para `src/`, variáveis `VITE_*`, logs ou Git.
 - **Aceite (um teste cada):**
   - B não lê clientes, movimentações nem view de A.
   - B não insere em cliente de A; `update` de B afeta 0 linhas.
@@ -112,3 +114,21 @@
 - Consentimento e verificação ética antes de coletar dados (ver proposta).
 - Linha de base, capacitação, 30 a 60 dias de uso, conferência semanal e backup semanal.
 - **Aceite:** métricas da proposta registradas e devolutiva feita ao mercadinho.
+
+## [ ] T11. Corrigir a formatação de dinheiro
+- **Arquivos:** `src/lib/saldo.ts` e `src/lib/whatsapp.ts`.
+- **Gravidade:** média (revisão de segurança de 26/12).
+- **Objetivo:** formatar os valores sem converter centavos para ponto flutuante, reaproveitando uma única função.
+- **Aceite:** testes unitários com 0, 1, 99, 100, 50021, 100000000 e valor negativo; `npm run check` sem erro.
+
+## [ ] T12. Limitar precisão do saldo agregado
+- **Prioridade:** baixa (revisão de segurança de 26/12).
+- **Arquivos:** `src/lib/tipos.ts`, `src/services/movimentacoes.ts` e teste correspondente; criar migration nova caso seja necessária alteração no contrato da view.
+- **Objetivo:** preservar os centavos quando o saldo agregado `bigint` ultrapassar o limite de inteiros seguros do JavaScript.
+- **Aceite:** teste cobre saldo acima de `Number.MAX_SAFE_INTEGER` sem perda de precisão na leitura e formatação.
+
+## [ ] T13. Limpar usuários de integração locais
+- **Prioridade:** baixa (revisão de segurança de 26/12).
+- **Arquivo:** `tests/integration/setup.ts`.
+- **Objetivo:** evitar que usuários temporários A e B se acumulem no Auth local após as execuções dos testes.
+- **Aceite:** após `npm run test:int`, os usuários temporários criados pela suíte não permanecem no Auth local.

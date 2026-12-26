@@ -12,10 +12,13 @@ function lerStatusLocal(): Record<string, string> {
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   const values: Record<string, string> = {};
+  const esperadas = new Set(['API_URL', 'PUBLISHABLE_KEY', 'SECRET_KEY']);
 
   for (const line of output.split(/\r?\n/)) {
     const match = line.match(/^\s*(?:export\s+)?([A-Z_]+)=(.*)\s*$/);
-    if (match) values[match[1]] = match[2].replace(/^['"]|['"]$/g, '');
+    if (match && esperadas.has(match[1])) {
+      values[match[1]] = match[2].replace(/^['"]|['"]$/g, '');
+    }
   }
 
   const apiUrl = values.API_URL;
@@ -24,7 +27,7 @@ function lerStatusLocal(): Record<string, string> {
   if (hostname !== '127.0.0.1' && hostname !== 'localhost') {
     throw new Error(`Testes de integração recusados: API_URL não é local (${hostname}).`);
   }
-  for (const name of ['ANON_KEY', 'SERVICE_ROLE_KEY']) {
+  for (const name of ['PUBLISHABLE_KEY', 'SECRET_KEY']) {
     if (!values[name]) throw new Error(`Supabase local não informou ${name}.`);
   }
 
@@ -33,48 +36,32 @@ function lerStatusLocal(): Record<string, string> {
 
 const local = lerStatusLocal();
 const apiUrl = local.API_URL;
-const anonKey = local.ANON_KEY;
-const admin = createClient(apiUrl, local.SERVICE_ROLE_KEY, {
+const publishableKey = local.PUBLISHABLE_KEY;
+const admin = createClient(apiUrl, local.SECRET_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-export const anonimo = createClient(apiUrl, anonKey, {
+export const anonimo = createClient(apiUrl, publishableKey, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 export let usuarioA: SupabaseClient;
 export let usuarioB: SupabaseClient;
 
-let idUsuarioA: string | undefined;
-let idUsuarioB: string | undefined;
-
-async function criarUsuario(): Promise<{ id: string; client: SupabaseClient }> {
+async function criarUsuario(): Promise<SupabaseClient> {
   const email = `integracao-${randomUUID()}@example.test`;
   const password = `T1-${randomUUID()}!aA9`;
   const created = await admin.auth.admin.createUser({ email, password, email_confirm: true });
   if (created.error) throw created.error;
 
-  const client = createClient(apiUrl, anonKey, {
+  const client = createClient(apiUrl, publishableKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
-  const signedIn = await client.auth.signInWithPassword({ email, password });
-  if (signedIn.error) {
-    await admin.auth.admin.deleteUser(created.data.user.id);
-    throw signedIn.error;
-  }
-  return { id: created.data.user.id, client };
+  const { error } = await client.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  return client;
 }
 
 beforeAll(async () => {
-  const a = await criarUsuario();
-  idUsuarioA = a.id;
-  usuarioA = a.client;
-
-  const b = await criarUsuario();
-  idUsuarioB = b.id;
-  usuarioB = b.client;
-});
-
-afterAll(async () => {
-  if (idUsuarioA) await admin.auth.admin.deleteUser(idUsuarioA);
-  if (idUsuarioB) await admin.auth.admin.deleteUser(idUsuarioB);
+  usuarioA = await criarUsuario();
+  usuarioB = await criarUsuario();
 });
